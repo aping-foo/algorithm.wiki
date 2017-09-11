@@ -1,7 +1,8 @@
 双重检查锁定原理详解
-装载：http://blog.csdn.net/li295214001/article/details/48135939
+装载：http://blog.csdn.net/li295214001/article/details/48135939</br>
 双重检查锁定与延迟初始化
 在java程序中，有时候可能需要推迟一些高开销的对象初始化操作，并且只有在使用这些对象时才进行初始化。此时程序员可能会采用延迟初始化。但要正确实现线程安全的延迟初始化需要一些技巧，否则很容易出现问题。比如，下面是非线程安全的延迟初始化对象的示例代码：
+`
 public class UnsafeLazyInitialization {
 private static Instance instance;
 public static Instance getInstance() {
@@ -10,6 +11,8 @@ instance = new Instance(); //2：B线程执行
 return instance;
 }
 }
+`
+
 在UnsafeLazyInitialization中，假设A线程执行代码1的同时，B线程执行代码2。此时，线程A可能会看到instance引用的对象还没有完成初始化（出现这种情况的原因见后文的“问题的根源”）。
 对于UnsafeLazyInitialization，我们可以对getInstance()做同步处理来实现线程安全的延迟初始化。示例代码如下：
 public class SafeLazyInitialization {
